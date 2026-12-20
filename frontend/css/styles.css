@@ -731,6 +731,69 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .detalle__acciones { margin-top: var(--e4); }
 
 /* ============================================
+   FORMULARIO DE COMPRA (detalle de producto)
+   ============================================ */
+.compra__etiqueta {
+  display: block;
+  margin-bottom: var(--e1);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+
+.compra__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pildora);
+  background-color: var(--blanco-calido);
+}
+
+.cantidad__boton {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  color: var(--terracota);
+  border-radius: var(--radio-pildora);
+}
+
+.cantidad__boton:hover { background-color: var(--arena); }
+
+.cantidad__campo {
+  width: 3.5rem;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tinta);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Oculta las flechas propias del campo numérico: ya están − y + */
+.cantidad__campo::-webkit-outer-spin-button,
+.cantidad__campo::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.compra__mensaje {
+  margin-top: var(--e2);
+  font-size: 0.9375rem;
+  min-height: 1.5em;
+}
+
+.compra__mensaje--exito { color: #2F6B3A; }
+.compra__mensaje--error { color: #A3261B; }
+.compra__mensaje a { font-weight: 700; text-decoration: underline; }
+
+/* ============================================
    ESTADOS (carga, vacío, error)
    ============================================ */
 .estado {

@@ -170,6 +170,26 @@ export function renderizarFiltros(contenedor, alCambiar, categoriaActiva = '') {
   });
 }
 
+/* ---------- Formulario de compra del detalle ---------- */
+
+function plantillaCompra(stock) {
+  return `
+    <form class="compra" id="form-compra" novalidate>
+      <label class="compra__etiqueta" for="cantidad">Cantidad</label>
+      <div class="compra__fila">
+        <div class="cantidad">
+          <button type="button" class="cantidad__boton" data-paso="-1" aria-label="Disminuir cantidad">−</button>
+          <input class="cantidad__campo" id="cantidad" name="cantidad" type="number"
+                 inputmode="numeric" min="1" max="${stock}" step="1" value="1" required>
+          <button type="button" class="cantidad__boton" data-paso="1" aria-label="Aumentar cantidad">+</button>
+        </div>
+        <button type="submit" class="boton boton--principal">Agregar al carrito</button>
+      </div>
+      <p class="compra__mensaje" id="mensaje-compra" role="status" aria-live="polite"></p>
+    </form>
+  `;
+}
+
 /* ---------- Detalle de un producto ---------- */
 
 export function plantillaDetalle(producto) {
@@ -214,9 +234,9 @@ export function plantillaDetalle(producto) {
       </div>
 
       <div class="detalle__acciones">
-        <button class="boton boton--principal" ${stock === 0 ? 'disabled' : ''}>
-          ${stock === 0 ? 'Producto agotado' : 'Agregar al carrito'}
-        </button>
+        ${stock === 0
+          ? '<button class="boton boton--principal" disabled>Producto agotado</button>'
+          : plantillaCompra(stock)}
       </div>
     </div>
   `;

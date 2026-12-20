@@ -3,10 +3,11 @@
  * Detecta qué elementos existen en la página y los inicializa.
  */
 
-import { renderizarProductos, renderizarCategorias, renderizarFiltros } from './modules/catalog.js';
+import { renderizarProductos, renderizarCategorias } from './modules/catalog.js';
 import { iniciarTienda } from './modules/shop.js';
 import { iniciarDetalle } from './modules/product.js';
 import { revelar } from './modules/reveal.js';
+import { iniciarContador } from './modules/cart.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -22,6 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* --- Contador del carrito en el header (todas las páginas) --- */
+  iniciarContador();
+
   /* --- Animación al hacer scroll de los títulos de sección --- */
   revelar(document.querySelectorAll('.seccion__encabezado, .centrado'));
 
@@ -31,10 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const destacados = document.getElementById('productos-destacados');
   if (destacados) {
     renderizarProductos(destacados, { limite: 8 });
-
-    renderizarFiltros(document.getElementById('filtros'), (categoria) => {
-      renderizarProductos(destacados, { categoria, limite: 8 });
-    });
   }
 
   /* --- Página de tienda --- */
