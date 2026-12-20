@@ -22,10 +22,10 @@ const getProducts = async (req, res, next) => {
   }
 };
 
-// GET /api/products/:id
+// GET /api/products/:id — solo productos activos (catálogo público)
 const getProductById = async (req, res, next) => {
   try {
-    const producto = await Product.findById(req.params.id);
+    const producto = await Product.findOne({ _id: req.params.id, activo: true });
 
     if (!producto) {
       return res.status(404).json({ success: false, message: 'Producto no encontrado' });
