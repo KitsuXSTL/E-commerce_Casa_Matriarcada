@@ -18,7 +18,9 @@ async function peticion(ruta, opciones = {}) {
   const datos = await respuesta.json();
 
   if (!respuesta.ok) {
-    throw new Error(datos.message || 'No se pudo completar la petición');
+    const error = new Error(datos.message || 'No se pudo completar la petición');
+    error.status = respuesta.status; // permite distinguir 404 (no existe) de fallos del servidor
+    throw error;
   }
 
   return datos;

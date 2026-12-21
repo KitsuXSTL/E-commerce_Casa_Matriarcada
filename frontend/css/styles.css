@@ -1019,3 +1019,125 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       rgba(43, 29, 20, 0.15) 100%);
   }
 }
+
+/* ============================================
+   PÁGINA DEL CARRITO
+   ============================================ */
+.carrito { display: grid; gap: var(--e4); align-items: start; }
+
+.carrito__lista { list-style: none; border-top: 1px solid var(--linea); }
+
+.carrito__item {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  grid-template-areas:
+    "foto info   quitar"
+    "foto cant   subtotal";
+  gap: var(--e1) var(--e2);
+  align-items: center;
+  padding-block: var(--e3);
+  border-bottom: 1px solid var(--linea);
+}
+
+.carrito__foto {
+  grid-area: foto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background-color: var(--fondo-foto);
+  border: 1px solid var(--linea);
+}
+
+.carrito__foto img { width: 100%; height: 100%; object-fit: contain; }
+
+.carrito__info { grid-area: info; }
+.carrito__item > .cantidad { grid-area: cant; justify-self: start; }
+.carrito__subtotal { grid-area: subtotal; justify-self: end; font-weight: 700; color: var(--terracota); }
+.carrito__item > .carrito__quitar { grid-area: quitar; justify-self: end; align-self: start; }
+
+.carrito__nombre { font-weight: 700; line-height: 1.3; }
+.carrito__nombre:hover { color: var(--terracota); }
+.carrito__unitario { font-size: 0.875rem; color: var(--tinta-suave); }
+
+.cantidad__valor {
+  min-width: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cantidad__boton:disabled { opacity: 0.35; cursor: not-allowed; background: none; }
+
+.carrito__quitar,
+.resumen-compra__vaciar {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+}
+
+.carrito__quitar:hover,
+.resumen-compra__vaciar:hover { color: #A3261B; }
+
+/* Producto agotado o retirado */
+.carrito__item--aviso {
+  grid-template-areas: "foto info quitar";
+  opacity: 0.85;
+}
+.carrito__item--aviso:not(:has(.carrito__foto)) {
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "info quitar";
+}
+.carrito__item--aviso > .carrito__nodisponible { grid-area: info; }
+.carrito__nodisponible { font-size: 0.9375rem; color: #A3261B; }
+
+.carrito__avisos {
+  margin-bottom: var(--e3);
+  padding: var(--e2);
+  background-color: var(--arena);
+  border-left: 3px solid var(--dorado);
+  border-radius: 0 var(--radio) var(--radio) 0;
+  font-size: 0.9375rem;
+}
+
+/* Resumen */
+.resumen-compra {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e3);
+  background-color: var(--blanco-calido);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.resumen-compra__titulo { font-family: var(--serif); font-size: 1.375rem; }
+
+.resumen-compra__fila,
+.resumen-compra__total { display: flex; justify-content: space-between; gap: var(--e2); }
+
+.resumen-compra__total {
+  padding-top: var(--e2);
+  border-top: 1px solid var(--linea);
+  font-size: 1.25rem;
+}
+
+.resumen-compra__total strong { color: var(--terracota); }
+.resumen-compra__nota { font-size: 0.8125rem; color: var(--tinta-suave); }
+.resumen-compra__pagar { width: 100%; text-align: center; }
+.resumen-compra__vaciar { justify-self: center; }
+.resumen-compra__seguir { justify-self: center; font-weight: 700; color: var(--terracota); }
+.resumen-compra__seguir:hover { text-decoration: underline; }
+
+.estado .boton { margin-top: var(--e2); }
+
+@media (min-width: 640px) {
+  .carrito__item {
+    grid-template-columns: 110px 1fr auto auto auto;
+    grid-template-areas: "foto info cant subtotal quitar";
+  }
+  .carrito__item--aviso { grid-template-columns: 110px 1fr auto; grid-template-areas: "foto info quitar"; }
+  .carrito__subtotal { min-width: 7rem; text-align: right; }
+}
+
+@media (min-width: 900px) {
+  .carrito { grid-template-columns: 1fr 340px; }
+  .resumen-compra { position: sticky; top: 100px; }
+}

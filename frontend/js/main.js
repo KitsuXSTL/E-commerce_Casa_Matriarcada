@@ -8,6 +8,7 @@ import { iniciarTienda } from './modules/shop.js';
 import { iniciarDetalle } from './modules/product.js';
 import { revelar } from './modules/reveal.js';
 import { iniciarContador } from './modules/cart.js';
+import { iniciarCarrito } from './modules/carrito.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -42,5 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* --- Página de detalle --- */
   iniciarDetalle();
+
+  /* --- Página del carrito --- */
+  iniciarCarrito();
 
 });
