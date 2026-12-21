@@ -14,6 +14,7 @@ shopping cart and complete transactions securely through the PSE payment gateway
 ## 📋 Table of contents
 
 - [Project description](#-project-description)
+- [Development status](#-development-status)
 - [Page preview](#-page-preview)
 - [Functional requirements](#-functional-requirements)
 - [Non-functional requirements](#-non-functional-requirements)
@@ -37,15 +38,35 @@ shopping cart and complete transactions securely through the PSE payment gateway
 This project addresses a local shop's need to bring its catalog online. Sales currently
 happen in person only, which limits the business to customers who visit the store.
 
-**Planned features:**
+**Features:**
 
-- Dynamic product catalog organized by category
-- Interactive shopping cart
+- ✅ Dynamic product catalog organized by category
+- ✅ Interactive shopping cart
 - User authentication (email/password and Google OAuth)
 - Email verification on sign-in
 - Admin panel for inventory and price management
 - Automatic invoice email on purchase completion
 - Integration with the PSE payment gateway (Colombia)
+
+---
+
+## 🚧 Development status
+
+**Current week: 4 of 8.** The catalog and the shopping cart are complete.
+
+| Area | Week | Status |
+|------|:----:|--------|
+| Express server and MongoDB Atlas connection | 1 | ✅ Done |
+| Data model and validation | 2 | ✅ Done |
+| Catalog REST API (CRUD) | 2 | ✅ Done |
+| OpenAPI 3.0 specification and Swagger UI | 2 | ✅ Done |
+| Frontend: homepage and global styles | 3 | ✅ Done |
+| Client-side dynamic catalog (shop, filters, pagination and detail) | 3 | ✅ Done |
+| Shopping cart | 4 | ✅ Done |
+| Authentication (JWT + Google OAuth) | 5 | 🔄 Next |
+| Admin panel | 6 | ⏳ Pending |
+| PSE integration | 7 | ⏳ Pending |
+| Deployment | 8 | ⏳ Pending |
 
 ---
 
@@ -121,44 +142,42 @@ latest products.
 
 ## 📂 Project architecture
 
+Items marked with ⏳ will be created in the upcoming weeks, according to the project plan.
+
 ```
 E-commerce_Casa_Matriarcada/
 ├── backend/
 │   ├── config/
 │   │   ├── db.js                    # MongoDB Atlas connection (Mongoose)
-│   │   ├── passport.js              # Google OAuth authentication strategy
-│   │   ├── cloudinary.js            # Image upload configuration
-│   │   └── mailer.js                # Email service configuration (Nodemailer)
+│   │   ├── passport.js              # ⏳ Google OAuth authentication strategy
+│   │   ├── cloudinary.js            # ⏳ Image upload configuration
+│   │   └── mailer.js                # ⏳ Email service configuration (Nodemailer)
 │   ├── docs/
 │   │   └── openapi.yaml             # OpenAPI 3.0 specification
 │   ├── models/
 │   │   ├── Product.js               # Product schema
-│   │   ├── User.js                  # User schema (local and Google login)
-│   │   ├── Order.js                 # Order schema
-│   │   └── Cart.js                  # Shopping cart schema
+│   │   ├── User.js                  # ⏳ User schema (local and Google login)
+│   │   ├── Order.js                 # ⏳ Order schema
+│   │   └── Cart.js                  # ⏳ Shopping cart schema
 │   ├── controllers/
 │   │   ├── productController.js     # Product CRUD logic
-│   │   ├── authController.js        # Login/register/JWT/Google logic
-│   │   ├── cartController.js        # Cart logic
-│   │   ├── orderController.js       # Order logic
-│   │   └── paymentController.js     # PSE integration logic
+│   │   ├── authController.js        # ⏳ Login/register/JWT/Google logic
+│   │   ├── cartController.js        # ⏳ Cart logic
+│   │   ├── orderController.js       # ⏳ Order logic
+│   │   └── paymentController.js     # ⏳ PSE integration logic
 │   ├── routes/
 │   │   ├── productRoutes.js         # /api/products endpoints
-│   │   ├── authRoutes.js            # /api/auth endpoints (includes Google)
-│   │   ├── cartRoutes.js            # /api/cart endpoints
-│   │   ├── orderRoutes.js           # /api/orders endpoints
-│   │   └── paymentRoutes.js         # /api/payments endpoints
+│   │   ├── authRoutes.js            # ⏳ /api/auth endpoints (includes Google)
+│   │   ├── cartRoutes.js            # ⏳ /api/cart endpoints
+│   │   ├── orderRoutes.js           # ⏳ /api/orders endpoints
+│   │   └── paymentRoutes.js         # ⏳ /api/payments endpoints
 │   ├── middlewares/
-│   │   ├── auth.js                  # Verifies JWT token on protected routes
-│   │   ├── isAdmin.js               # Verifies admin role
-│   │   ├── upload.js                # Multer: handles incoming image files
 │   │   ├── errorHandler.js          # Centralized error handling
-│   │   └── validate.js              # Input data validation
-│   ├── utils/
-│   │   ├── generateToken.js         # Generates JWT on login
-│   │   ├── hashPassword.js          # Password hashing with bcrypt
-│   │   ├── sendEmail.js             # Email delivery (verification and invoices)
-│   │   └── emailTemplates.js        # HTML email templates
+│   │   ├── auth.js                  # ⏳ Verifies JWT token on protected routes
+│   │   ├── isAdmin.js               # ⏳ Verifies admin role
+│   │   ├── upload.js                # ⏳ Multer: handles incoming image files
+│   │   └── validate.js              # ⏳ Input data validation
+│   ├── utils/                       # ⏳ Tokens, password hashing and email templates
 │   ├── .env                         # Environment variables (NOT pushed to Git)
 │   ├── .env.example                 # Environment variables template
 │   ├── server.js                    # Entry point: starts the server
@@ -167,22 +186,30 @@ E-commerce_Casa_Matriarcada/
 ├── frontend/
 │   ├── public/
 │   │   ├── index.html               # Homepage
-│   │   ├── tienda.html              # Dynamic product catalog
+│   │   ├── tienda.html              # Catalog with search, filters and pagination
+│   │   ├── producto.html            # Product detail
 │   │   ├── categorias.html          # Category view
-│   │   ├── carrito.html             # Shopping cart view
+│   │   ├── carrito.html             # Shopping cart
 │   │   ├── nosotros.html            # About the business
-│   │   ├── contacto.html            # Contact form
-│   │   └── admin.html               # Admin panel (protected)
+│   │   ├── img/                     # Logos, banner and site images
+│   │   ├── video/                   # Homepage banner video
+│   │   └── admin.html               # ⏳ Admin panel (protected)
 │   ├── css/
 │   │   └── styles.css               # Global stylesheet (responsive)
 │   └── js/
 │       ├── modules/
 │       │   ├── api.js               # Centralized fetch functions to the backend
-│       │   ├── cart.js              # Client-side cart logic
-│       │   ├── catalog.js           # Dynamic catalog rendering
-│       │   └── admin.js             # Admin panel logic
+│       │   ├── catalog.js           # Catalog, category and detail templates
+│       │   ├── shop.js              # Shop search, filters and pagination
+│       │   ├── product.js           # Product detail and "Add to cart" button
+│       │   ├── cart.js              # Cart data in localStorage and header counter
+│       │   ├── carrito.js           # Cart page: quantities and total
+│       │   ├── reveal.js            # Scroll animations
+│       │   └── admin.js             # ⏳ Admin panel logic
 │       └── main.js                  # Frontend JS entry point
 │
+├── documentacion/
+│   └── capturas/                    # Screenshots used in this README
 ├── .gitignore                       # Files excluded from version control
 ├── package.json                     # Project dependencies and scripts
 ├── README.md                        # Project documentation (Spanish)
@@ -341,6 +368,9 @@ accepts, and run test requests against the server.
 | `DELETE` | `/api/cart/:id` | Removes a product from the cart | Authenticated |
 | `POST` | `/api/orders` | Creates an order and sends the invoice | Authenticated |
 | `GET` | `/api/orders` | Order history | Authenticated |
+
+> Until authentication is implemented (week 5), the cart runs in the browser through
+> `localStorage` and fetches prices from `/api/products/:id`.
 
 ### Payments
 

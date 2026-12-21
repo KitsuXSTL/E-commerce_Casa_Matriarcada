@@ -16,6 +16,7 @@ segura mediante la pasarela de pagos PSE.
 ## 📋 Tabla de contenidos
 
 - [Descripción del proyecto](#-descripción-del-proyecto)
+- [Estado del desarrollo](#-estado-del-desarrollo)
 - [Vista de la página](#-vista-de-la-página)
 - [Requerimientos funcionales](#-requerimientos-funcionales)
 - [Requerimientos no funcionales](#-requerimientos-no-funcionales)
@@ -40,15 +41,35 @@ Este proyecto nace de la necesidad de un local comercial en Bogotá de llevar su
 al entorno digital. Actualmente la venta se realiza únicamente de forma presencial, lo que
 limita el alcance del negocio a los clientes que visitan físicamente el local.
 
-**Funcionalidades previstas:**
+**Funcionalidades:**
 
-- Catálogo dinámico de productos organizado por categorías
-- Carrito de compras interactivo
+- ✅ Catálogo dinámico de productos organizado por categorías
+- ✅ Carrito de compras interactivo
 - Autenticación de usuarios (correo/contraseña y Google OAuth)
 - Verificación de inicio de sesión por correo electrónico
 - Panel de administración para la gestión de inventario y precios
 - Envío automático de factura electrónica al completar una compra
 - Integración con la pasarela de pagos PSE (Colombia)
+
+---
+
+## 🚧 Estado del desarrollo
+
+**Semana actual: 4 de 8.** El catálogo y el carrito de compras están terminados.
+
+| Área | Semana | Estado |
+|------|:------:|--------|
+| Servidor Express y conexión a MongoDB Atlas | 1 | ✅ Completado |
+| Modelo de datos y validaciones | 2 | ✅ Completado |
+| API REST del catálogo (CRUD) | 2 | ✅ Completado |
+| Especificación OpenAPI 3.0 y Swagger UI | 2 | ✅ Completado |
+| Interfaz: página de inicio y estilos globales | 3 | ✅ Completado |
+| Catálogo dinámico en el cliente (tienda, filtros, paginación y detalle) | 3 | ✅ Completado |
+| Carrito de compras | 4 | ✅ Completado |
+| Autenticación (JWT + Google OAuth) | 5 | 🔄 Siguiente |
+| Panel de administración | 6 | ⏳ Pendiente |
+| Integración con PSE | 7 | ⏳ Pendiente |
+| Despliegue | 8 | ⏳ Pendiente |
 
 ---
 
@@ -125,44 +146,42 @@ más recientes del taller.
 
 ## 📂 Arquitectura del proyecto
 
+Los elementos marcados con ⏳ se crearán en las próximas semanas, según el plan de avance.
+
 ```
 E-commerce_Casa_Matriarcada/
 ├── backend/
 │   ├── config/
 │   │   ├── db.js                    # Conexión a MongoDB Atlas (Mongoose)
-│   │   ├── passport.js              # Estrategia de autenticación con Google OAuth
-│   │   ├── cloudinary.js            # Configuración de subida de imágenes
-│   │   └── mailer.js                # Configuración del servicio de correo (Nodemailer)
+│   │   ├── passport.js              # ⏳ Estrategia de autenticación con Google OAuth
+│   │   ├── cloudinary.js            # ⏳ Configuración de subida de imágenes
+│   │   └── mailer.js                # ⏳ Configuración del servicio de correo (Nodemailer)
 │   ├── docs/
 │   │   └── openapi.yaml             # Especificación OpenAPI 3.0 de la API
 │   ├── models/
 │   │   ├── Product.js               # Esquema de productos
-│   │   ├── User.js                  # Esquema de usuarios (login local y con Google)
-│   │   ├── Order.js                 # Esquema de órdenes/pedidos
-│   │   └── Cart.js                  # Esquema del carrito de compras
+│   │   ├── User.js                  # ⏳ Esquema de usuarios (login local y con Google)
+│   │   ├── Order.js                 # ⏳ Esquema de órdenes/pedidos
+│   │   └── Cart.js                  # ⏳ Esquema del carrito de compras
 │   ├── controllers/
 │   │   ├── productController.js     # Lógica CRUD de productos
-│   │   ├── authController.js        # Lógica de login/registro/JWT/Google
-│   │   ├── cartController.js        # Lógica del carrito
-│   │   ├── orderController.js       # Lógica de pedidos
-│   │   └── paymentController.js     # Lógica de integración con PSE
+│   │   ├── authController.js        # ⏳ Lógica de login/registro/JWT/Google
+│   │   ├── cartController.js        # ⏳ Lógica del carrito
+│   │   ├── orderController.js       # ⏳ Lógica de pedidos
+│   │   └── paymentController.js     # ⏳ Lógica de integración con PSE
 │   ├── routes/
 │   │   ├── productRoutes.js         # Endpoints /api/products
-│   │   ├── authRoutes.js            # Endpoints /api/auth (incluye Google)
-│   │   ├── cartRoutes.js            # Endpoints /api/cart
-│   │   ├── orderRoutes.js           # Endpoints /api/orders
-│   │   └── paymentRoutes.js         # Endpoints /api/payments
+│   │   ├── authRoutes.js            # ⏳ Endpoints /api/auth (incluye Google)
+│   │   ├── cartRoutes.js            # ⏳ Endpoints /api/cart
+│   │   ├── orderRoutes.js           # ⏳ Endpoints /api/orders
+│   │   └── paymentRoutes.js         # ⏳ Endpoints /api/payments
 │   ├── middlewares/
-│   │   ├── auth.js                  # Verifica token JWT en rutas protegidas
-│   │   ├── isAdmin.js               # Verifica rol de administrador
-│   │   ├── upload.js                # Multer: recepción de archivos de imagen
 │   │   ├── errorHandler.js          # Manejo centralizado de errores
-│   │   └── validate.js              # Validación de datos de entrada
-│   ├── utils/
-│   │   ├── generateToken.js         # Genera JWT al hacer login
-│   │   ├── hashPassword.js          # Encripta contraseñas con bcrypt
-│   │   ├── sendEmail.js             # Envío de correos (verificación y factura)
-│   │   └── emailTemplates.js        # Plantillas HTML de los correos
+│   │   ├── auth.js                  # ⏳ Verifica token JWT en rutas protegidas
+│   │   ├── isAdmin.js               # ⏳ Verifica rol de administrador
+│   │   ├── upload.js                # ⏳ Multer: recepción de archivos de imagen
+│   │   └── validate.js              # ⏳ Validación de datos de entrada
+│   ├── utils/                       # ⏳ Tokens, hashing de contraseñas y plantillas de correo
 │   ├── .env                         # Variables de entorno (NO se sube a Git)
 │   ├── .env.example                 # Plantilla de variables de entorno
 │   ├── server.js                    # Punto de entrada: levanta el servidor
@@ -171,22 +190,30 @@ E-commerce_Casa_Matriarcada/
 ├── frontend/
 │   ├── public/
 │   │   ├── index.html               # Página principal
-│   │   ├── tienda.html              # Catálogo dinámico de productos
+│   │   ├── tienda.html              # Catálogo con búsqueda, filtros y paginación
+│   │   ├── producto.html            # Detalle de un producto
 │   │   ├── categorias.html          # Vista de categorías
-│   │   ├── carrito.html             # Vista del carrito de compras
+│   │   ├── carrito.html             # Carrito de compras
 │   │   ├── nosotros.html            # Información del negocio
-│   │   ├── contacto.html            # Formulario de contacto
-│   │   └── admin.html               # Panel de administración (protegido)
+│   │   ├── img/                     # Logos, banner e imágenes del sitio
+│   │   ├── video/                   # Video del banner principal
+│   │   └── admin.html               # ⏳ Panel de administración (protegido)
 │   ├── css/
 │   │   └── styles.css               # Hoja de estilos global (responsivo)
 │   └── js/
 │       ├── modules/
 │       │   ├── api.js               # Funciones fetch centralizadas hacia el backend
-│       │   ├── cart.js              # Lógica del carrito en el cliente
-│       │   ├── catalog.js           # Renderizado dinámico del catálogo
-│       │   └── admin.js             # Lógica del panel de administración
+│       │   ├── catalog.js           # Plantillas del catálogo, categorías y detalle
+│       │   ├── shop.js              # Búsqueda, filtros y paginación de la tienda
+│       │   ├── product.js           # Detalle del producto y botón "Agregar al carrito"
+│       │   ├── cart.js              # Datos del carrito en localStorage y contador
+│       │   ├── carrito.js           # Página del carrito: cantidades y total
+│       │   ├── reveal.js            # Animaciones al hacer scroll
+│       │   └── admin.js             # ⏳ Lógica del panel de administración
 │       └── main.js                  # Punto de entrada del JS del frontend
 │
+├── documentacion/
+│   └── capturas/                    # Capturas de pantalla usadas en este README
 ├── .gitignore                       # Archivos excluidos del control de versiones
 ├── package.json                     # Dependencias y scripts del proyecto
 ├── README.md                        # Documentación del proyecto (español)
@@ -346,6 +373,9 @@ por cada operación y ejecutar peticiones de prueba contra el servidor.
 | `DELETE` | `/api/cart/:id` | Elimina un producto del carrito | Autenticado |
 | `POST` | `/api/orders` | Crea un pedido y envía la factura | Autenticado |
 | `GET` | `/api/orders` | Historial de pedidos | Autenticado |
+
+> Mientras se implementa la autenticación (semana 5), el carrito funciona en el navegador
+> mediante `localStorage` y consulta los precios a `/api/products/:id`.
 
 ### Pagos
 
